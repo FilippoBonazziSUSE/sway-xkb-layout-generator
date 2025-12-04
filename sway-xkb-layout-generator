@@ -30,7 +30,7 @@ if [ -z "$xkb_layout" ]; then
     else
       cp "$vconsole" "${vconsole}.bak"
       # Set the XKB layout by converting the existing keymap
-      /usr/bin/localectl set-keymap "$keymap"
+      /usr/bin/localectl set-keymap -- "$keymap"
       # Try to extract the XKB layout again
       xkb_layout="$(/usr/bin/grep -Po '(?<=XKBLAYOUT=).*' $vconsole)"
       if [ -z "$xkb_layout" ]; then
